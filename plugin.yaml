@@ -1,8 +1,9 @@
 name: infisical-logins
-version: 0.3.0
+version: 0.3.1
 description: "Infisical project as a shared login source for browser_vault. Registers an in-process LoginBackend that lists logins stored as flat dotted keys in one Infisical folder (default /browser-logins: <item>.username, .password, .otp, .totp, .origins) and fills them through Hermes' exact-origin vault path; one-time codes come from an OpenBao/Vault TOTP engine when an item names a key (.otp), so the seed never leaves the vault, or from a stored seed (.totp). Each host authenticates with its own Machine Identity (Universal Auth) or a static INFISICAL_TOKEN; the OTP vault with a scoped OPENBAO_AGENT_TOKEN. Off until vault.infisical.enabled: true. Prototype / documentation: no tools, no hooks."
 author: batumilove
 homepage: https://github.com/batumilove/hermes-infisical-logins
 license: MIT
+requires_hermes: ">=0.22.6"   # first release with ctx.register_login_backend and the Camofox page backend (upstream 895eb4e, 0a93a23)
 config_keys:
   - vault.infisical
